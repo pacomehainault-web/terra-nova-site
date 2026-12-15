@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { ABOUT, BRAND, FOOTER, NAV } from '../content'
+import { ABOUT, BRAND, FOOTER, NAV, formatHours } from '../content'
 import { LegalModal, type LegalSection } from './LegalModal'
+import { parisWeekday } from '../lib/today'
 
 const heading = 'text-xs font-semibold uppercase tracking-[0.16em] text-white/45'
 const link = 'text-white/70 transition-colors duration-200 hover:text-lime'
 
 export function Footer() {
   const [legal, setLegal] = useState<LegalSection | null>(null)
+  const today = parisWeekday()
 
   return (
     <footer className="bg-paper px-3 pb-3 sm:px-5 sm:pb-5">
@@ -79,8 +81,11 @@ export function Footer() {
             <dl className="mt-5 flex flex-col gap-3 text-[0.9375rem]">
               {FOOTER.hours.map((row) => (
                 <div key={row.day} className="flex justify-between gap-4">
-                  <dt className="text-white/55">{row.day}</dt>
-                  <dd className="tabular-nums text-white/85">{row.hours}</dd>
+                  <dt className={row.days.includes(today) ? 'flex items-center gap-2 text-white' : 'text-white/55'}>
+                    {row.days.includes(today) && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-lime" />}
+                    {row.day}
+                  </dt>
+                  <dd className={`tabular-nums ${row.days.includes(today) ? 'text-lime' : 'text-white/85'}`}>{formatHours(row)}</dd>
                 </div>
               ))}
             </dl>

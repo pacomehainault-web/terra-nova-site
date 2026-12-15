@@ -73,53 +73,71 @@ export const PRESTATIONS = {
   eyebrow: 'Nos prestations',
   titleStart: 'Six métiers, une seule',
   titleAccent: 'ambition',
-  sub: "De l'isolation à l'énergie solaire, chaque pôle d'expertise est pensé pour maximiser vos économies d'énergie.",
+  sub: "Faites défiler : la maison se rénove sous vos yeux, poste par poste, dans l'ordre d'un vrai chantier.",
+  figure: 'Fig. 01 — Maison type, vue en façade',
   cta: 'Demander un devis',
+  /* Chiffres ADEME : répartition des déperditions de chaleur d'une maison
+     non isolée construite avant 1974. À revérifier avant mise en ligne. */
+  statNote: "Déperditions de chaleur d'une maison non isolée d'avant 1974. Source : ADEME.",
   items: [
     {
-      label: 'Chauffage & Ventilation',
-      title: 'Un confort thermique qui allège vos factures',
-      text: 'Pompes à chaleur air/eau, systèmes thermodynamiques et ventilation double flux, sans jamais sacrifier le confort.',
-      image: ventilationImg,
-      alt: "Pose d'une grille de ventilation",
-    },
-    {
+      zone: 'isolation',
       label: 'Isolation',
       title: "L'enveloppe thermique qui change tout",
       text: "Combles, murs intérieurs et isolation par l'extérieur, traités avec précision par nos équipes RGE.",
+      stat: { value: '20 à 25 %', label: 'de la chaleur s’échappe par les murs' },
       image: isolationImg,
-      alt: "Technicien posant de la laine isolante entre des montants en bois",
+      alt: 'Technicien posant de la laine isolante entre des montants en bois',
     },
     {
-      label: 'Eau chaude sanitaire',
-      title: "L'eau chaude à volonté, sans alourdir vos charges",
-      text: 'Ballons thermodynamiques et chauffe-eau solaires, pour une eau chaude produite en toute autonomie.',
-      image: eauChaudeImg,
-      alt: 'Ballon d’eau chaude intégré dans un placard',
+      zone: 'toiture',
+      label: 'Toiture & Façade',
+      title: 'Une protection totale, du faîtage aux fondations',
+      text: "Rénovation de couverture et isolation thermique par l'extérieur, pour une enveloppe durablement transformée.",
+      stat: { value: '25 à 30 %', label: 'de la chaleur s’échappe par le toit' },
+      image: toitureImg,
+      alt: 'Toiture rénovée vue de près',
     },
     {
-      label: 'Énergie solaire',
-      title: 'Produisez votre propre électricité verte',
-      text: 'Panneaux photovoltaïques de dernière génération, dimensionnés et posés par nos experts certifiés.',
-      image: solaireImg,
-      alt: 'Panneaux solaires sur une toiture en tuiles',
-    },
-    {
+      zone: 'menuiseries',
       label: 'Menuiseries',
       title: "Des ouvertures qui isolent autant qu'elles subliment",
       text: "Fenêtres double et triple vitrage, portes d'entrée isolantes, sur mesure et posées par nos artisans.",
+      stat: { value: '10 à 15 %', label: 'de la chaleur s’échappe par les fenêtres' },
       image: menuiserieImg,
       alt: "Porte d'entrée contemporaine dans une façade en pierre",
     },
     {
-      label: 'Toiture & Façade',
-      title: 'Une protection totale, du faîtage aux fondations',
-      text: "Rénovation de couverture et isolation thermique par l'extérieur, pour une enveloppe durablement transformée.",
-      image: toitureImg,
-      alt: 'Toiture rénovée vue de près',
+      zone: 'chauffage',
+      label: 'Chauffage & Ventilation',
+      title: 'Un confort thermique qui allège vos factures',
+      text: 'Pompes à chaleur air/eau, systèmes thermodynamiques et ventilation double flux, sans jamais sacrifier le confort.',
+      stat: { value: '20 à 25 %', label: 'de la chaleur part avec l’air renouvelé et les fuites' },
+      image: ventilationImg,
+      alt: "Pose d'une grille de ventilation",
+    },
+    {
+      zone: 'eau',
+      label: 'Eau chaude sanitaire',
+      title: "L'eau chaude à volonté, sans alourdir vos charges",
+      text: 'Ballons thermodynamiques et chauffe-eau solaires, pour une eau chaude produite en toute autonomie.',
+      stat: null,
+      image: eauChaudeImg,
+      alt: 'Ballon d’eau chaude intégré dans un placard',
+    },
+    {
+      zone: 'solaire',
+      label: 'Énergie solaire',
+      title: 'Produisez votre propre électricité verte',
+      text: 'Panneaux photovoltaïques de dernière génération, dimensionnés et posés par nos experts certifiés.',
+      stat: null,
+      image: solaireImg,
+      alt: 'Panneaux solaires sur une toiture en tuiles',
     },
   ],
 }
+
+export const MARQUEE = ['Isoler', 'Chauffer', 'Ventiler', 'Produire', 'Protéger']
 
 export const AIDES = {
   eyebrow: 'Confiance & éligibilité',
@@ -157,9 +175,9 @@ export const ABOUT = {
   ],
   agenciesTitle: 'Nos agences',
   agencies: [
-    { city: 'Rennes', address: "Rue Roland Moreno, ZA de l'Écopole", zip: '35530 Noyal-sur-Vilaine' },
-    { city: 'Angers', address: '3 route de la Confluence', zip: '49000 Écouflant' },
-    { city: 'Cholet', address: '1 place des Valérianes', zip: '49300 Cholet' },
+    { city: 'Rennes', address: "Rue Roland Moreno, ZA de l'Écopole", zip: '35530 Noyal-sur-Vilaine', lat: 48.11, lon: -1.52 },
+    { city: 'Angers', address: '3 route de la Confluence', zip: '49000 Écouflant', lat: 47.53, lon: -0.53 },
+    { city: 'Cholet', address: '1 place des Valérianes', zip: '49300 Cholet', lat: 47.06, lon: -0.88 },
   ],
 }
 
@@ -220,7 +238,7 @@ export const DEVIS = {
   titleStart: 'Prêt à faire rimer écologie avec',
   titleAccent: 'économies',
   titleEnd: ' ?',
-  sub: 'Décrivez votre projet en une minute. Notre équipe vous recontacte sous 24 h ouvrées.',
+  sub: 'Trois questions, une minute. Notre équipe vous recontacte sous 24 h ouvrées.',
   promises: [
     'Devis gratuit et sans engagement',
     'Réponse sous 24 h ouvrées',
@@ -232,17 +250,22 @@ export const DEVIS = {
 
 export const FOOTER = {
   baseline: "Experts dans la rénovation, nous vous proposons des solutions d'économies d'énergie.",
+  /* jour : 0 = dimanche … 6 = samedi ; horaires en minutes depuis minuit */
   hours: [
-    { day: 'Lundi', hours: '8 h 15 – 18 h 15' },
-    { day: 'Mardi', hours: '8 h 15 – 17 h 15' },
-    { day: 'Mercredi', hours: '8 h 30 – 18 h 30' },
-    { day: 'Jeudi', hours: '8 h 15 – 18 h 15' },
-    { day: 'Vendredi', hours: '9 h 00 – 16 h 00' },
-    { day: 'Samedi – Dimanche', hours: 'Fermé' },
-  ],
+    { day: 'Lundi', days: [1], open: 495, close: 1095 },
+    { day: 'Mardi', days: [2], open: 495, close: 1035 },
+    { day: 'Mercredi', days: [3], open: 510, close: 1110 },
+    { day: 'Jeudi', days: [4], open: 495, close: 1095 },
+    { day: 'Vendredi', days: [5], open: 540, close: 960 },
+    { day: 'Samedi – Dimanche', days: [6, 0], open: null, close: null },
+  ] as { day: string; days: number[]; open: number | null; close: number | null }[],
   socials: [
     { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=100063722662940' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/terra-novaouest/' },
     { label: 'Instagram', href: 'https://www.instagram.com/terranova_france' },
   ],
 }
+
+const hm = (m: number) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`
+export const formatHours = (row: { open: number | null; close: number | null }) =>
+  row.open == null || row.close == null ? 'Fermé' : `${hm(row.open)} – ${hm(row.close)}`

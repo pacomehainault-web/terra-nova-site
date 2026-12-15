@@ -29,7 +29,7 @@ export function Methode() {
   }, [])
 
   return (
-    <section id="methode" aria-labelledby="methode-titre" className="on-paper bg-paper px-5 py-24 text-ink sm:px-8 lg:py-36">
+    <section id="methode" aria-labelledby="methode-titre" className="on-paper bg-paper px-5 pb-24 pt-14 text-ink sm:px-8 lg:pb-36 lg:pt-20">
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[5fr_6fr] lg:gap-24">
         <SectionHead
           id="methode-titre"
@@ -53,7 +53,7 @@ export function Methode() {
             >
               <span
                 aria-hidden="true"
-                className="relative z-10 flex h-[2.9375rem] w-[2.9375rem] shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-sm font-semibold tabular-nums text-ink/45 transition-colors duration-500 group-data-[lit]:border-ink group-data-[lit]:bg-ink group-data-[lit]:text-lime sm:h-[3.4375rem] sm:w-[3.4375rem] sm:text-base"
+                className="readout relative z-10 flex h-[2.9375rem] w-[2.9375rem] shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-sm font-semibold tabular-nums text-ink/45 transition-colors duration-500 group-data-[lit]:border-ink group-data-[lit]:bg-ink group-data-[lit]:text-lime sm:h-[3.4375rem] sm:w-[3.4375rem] sm:text-base"
               >
                 0{i + 1}
               </span>

@@ -1,45 +1,82 @@
-import { useState, type CSSProperties, type FormEvent } from 'react'
-import { ArrowRight, Check, Phone } from 'lucide-react'
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { ArrowLeft, ArrowRight, Check, Phone } from 'lucide-react'
 import { BRAND, DEVIS } from '../content'
 
 /**
- * Demande de devis. Le site n'a pas de serveur : l'envoi prépare un e-mail
- * pré-rempli dans la messagerie du visiteur. Pour un envoi direct, remplacer
- * le contenu de `send` par un appel à un service de formulaire.
+ * Demande de devis en trois étapes. Le site n'a pas de serveur : l'envoi
+ * prépare un e-mail pré-rempli dans la messagerie du visiteur. Pour un envoi
+ * direct, remplacer le contenu de `send` par un appel à un service de formulaire.
  */
 function send(data: FormData) {
   const get = (key: string) => String(data.get(key) ?? '').trim()
-  const subject = `Demande de devis — ${get('projet')}`
+  const projects = data.getAll('projet').join(', ')
+  const subject = `Demande de devis — ${projects}`
   const body = [
     'Bonjour,',
     '',
     'Je souhaite recevoir un devis gratuit.',
     '',
+    `Travaux envisagés : ${projects}`,
+    `Logement : ${get('logement')}`,
+    `Code postal : ${get('cp')}`,
+    '',
     `Nom : ${get('nom')}`,
     `Téléphone : ${get('tel')}`,
     `E-mail : ${get('email')}`,
-    `Code postal : ${get('cp')}`,
-    `Projet : ${get('projet')}`,
-    get('message') && `\nPrécisions : ${get('message')}`,
-  ]
-    .filter((line) => line !== '')
-    .join('\n')
+    ...(get('message') ? ['', `Précisions : ${get('message')}`] : []),
+  ].join('\n')
   window.location.href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+const STEPS = ['Vos travaux', 'Votre logement', 'Vos coordonnées']
+const HOUSING = ['Maison', 'Appartement']
+const chip =
+  'flex min-h-[3.25rem] min-w-0 cursor-pointer items-center gap-2.5 rounded-2xl border border-white/12 bg-white/[0.03] px-3.5 text-[0.9375rem] font-medium text-white/80 transition-colors duration-200 hover:border-white/30 has-[:checked]:border-lime has-[:checked]:bg-lime/10 has-[:checked]:text-white has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime'
+const tick =
+  'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/25 text-transparent transition-colors duration-200 [label:has(:checked)_&]:border-lime [label:has(:checked)_&]:bg-lime [label:has(:checked)_&]:text-ink'
+
 export function Devis() {
+  const form = useRef<HTMLFormElement>(null)
+  const [step, setStep] = useState(0)
+  const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
+
+  /** Vérifie l'étape en cours avant d'avancer. */
+  const stepIsValid = () => {
+    const f = form.current
+    if (!f) return false
+    const data = new FormData(f)
+    if (step === 0 && data.getAll('projet').length === 0) {
+      setError('Sélectionnez au moins un type de travaux.')
+      return false
+    }
+    if (step === 1) {
+      if (!data.get('logement')) {
+        setError('Indiquez votre type de logement.')
+        return false
+      }
+      const cp = f.elements.namedItem('cp') as HTMLInputElement
+      if (!cp.reportValidity()) return false
+    }
+    setError('')
+    return true
+  }
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (step < 2) {
+      if (stepIsValid()) setStep(step + 1)
+      return
+    }
     send(new FormData(e.currentTarget))
     setSent(true)
   }
 
   return (
     <section id="devis" aria-labelledby="devis-titre" className="bg-paper px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="mx-auto grid max-w-[100rem] gap-12 rounded-[28px] bg-ink px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:rounded-[40px] lg:px-20 lg:py-28">
-        <div>
+      <div className="relative mx-auto grid max-w-[100rem] gap-12 overflow-hidden rounded-[28px] bg-ink px-5 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:rounded-[40px] lg:px-20 lg:py-28">
+        <div className="blueprint pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative">
           <p data-reveal className="eyebrow">
             {DEVIS.eyebrow}
           </p>
@@ -70,17 +107,15 @@ export function Devis() {
               <Phone className="h-5 w-5" aria-hidden="true" />
             </span>
             <span>
-              <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-white/50">
-                Numéro vert · appel gratuit
-              </span>
+              <span className="readout block text-white/50">Numéro vert · appel gratuit</span>
               <span className="display mt-1 block text-3xl tabular-nums">{BRAND.phoneLabel}</span>
             </span>
           </a>
         </div>
 
-        <div data-reveal className="rounded-[28px] bg-ink-2 p-6 sm:p-9 lg:self-start">
+        <div data-reveal className="relative rounded-[28px] border border-white/8 bg-ink-2 p-6 sm:p-9 lg:self-start">
           {sent ? (
-            <div role="status" className="flex min-h-[26rem] flex-col items-start justify-center">
+            <div role="status" className="step-in flex min-h-[26rem] flex-col items-start justify-center">
               <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lime text-ink">
                 <Check className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" />
               </span>
@@ -105,75 +140,137 @@ export function Devis() {
               </button>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
-              <Field label="Nom complet" htmlFor="nom">
-                <input id="nom" name="nom" required autoComplete="name" placeholder="Jean Dupont" className="field" />
-              </Field>
-              <Field label="Téléphone" htmlFor="tel">
-                <input
-                  id="tel"
-                  name="tel"
-                  type="tel"
-                  required
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder="06 00 00 00 00"
-                  className="field"
-                />
-              </Field>
-              <Field label="E-mail" htmlFor="email">
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="jean.dupont@email.com"
-                  className="field"
-                />
-              </Field>
-              <Field label="Code postal" htmlFor="cp">
-                <input
-                  id="cp"
-                  name="cp"
-                  required
-                  autoComplete="postal-code"
-                  inputMode="numeric"
-                  pattern="[0-9]{5}"
-                  maxLength={5}
-                  title="Code postal à 5 chiffres"
-                  placeholder="35000"
-                  className="field"
-                />
-              </Field>
-              <Field label="Type de projet" htmlFor="projet" className="sm:col-span-2">
-                <select id="projet" name="projet" required defaultValue="" className="field">
-                  <option value="" disabled>
-                    Sélectionnez une prestation
-                  </option>
-                  {DEVIS.projectTypes.map((type) => (
-                    <option key={type}>{type}</option>
-                  ))}
-                </select>
-              </Field>
-              <Field label="Précisions (facultatif)" htmlFor="message" className="sm:col-span-2">
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={3}
-                  placeholder="Surface, type de chauffage actuel, délai souhaité…"
-                  className="field resize-none"
-                />
-              </Field>
-              <div className="mt-2 sm:col-span-2">
-                <button type="submit" className="btn btn-primary w-full">
-                  {DEVIS.submit}
+            <form ref={form} onSubmit={onSubmit} noValidate={step < 2}>
+              {/* Avancement */}
+              <ol className="flex gap-2" aria-label="Étapes du devis">
+                {STEPS.map((label, i) => (
+                  <li key={label} className="flex-1" aria-current={i === step ? 'step' : undefined}>
+                    <span className="relative block h-px bg-white/12">
+                      <span
+                        className={`absolute inset-0 origin-left bg-lime transition-transform duration-500 ease-out ${i <= step ? 'scale-x-100' : 'scale-x-0'}`}
+                      />
+                    </span>
+                    <span className={`readout mt-3 block transition-colors duration-300 ${i === step ? 'text-white' : 'text-white/35'}`}>
+                      0{i + 1}
+                      <span className="hidden sm:inline"> {label}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8 min-h-[21rem]">
+                <fieldset hidden={step !== 0} className={step === 0 ? 'step-in' : ''}>
+                  <legend className="display text-2xl sm:text-3xl">Quels travaux envisagez-vous ?</legend>
+                  <p className="mt-2 text-sm text-white/50">Plusieurs choix possibles.</p>
+                  <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                    {DEVIS.projectTypes.map((type) => (
+                      <label key={type} className={chip}>
+                        <input type="checkbox" name="projet" value={type} className="sr-only" onChange={() => setError('')} />
+                        <span className={tick} aria-hidden="true">
+                          <Check className="h-3 w-3" strokeWidth={3} />
+                        </span>
+                        {type}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <fieldset hidden={step !== 1} className={step === 1 ? 'step-in' : ''}>
+                  <legend className="display text-2xl sm:text-3xl">Parlez-nous de votre logement.</legend>
+                  <p className="mt-2 text-sm text-white/50">Pour vous orienter vers la bonne agence.</p>
+                  <div className="mt-6 grid grid-cols-2 gap-2.5">
+                    {HOUSING.map((type) => (
+                      <label key={type} className={chip}>
+                        <input type="radio" name="logement" value={type} className="sr-only" onChange={() => setError('')} />
+                        <span className={tick} aria-hidden="true">
+                          <Check className="h-3 w-3" strokeWidth={3} />
+                        </span>
+                        {type}
+                      </label>
+                    ))}
+                  </div>
+                  <Field label="Code postal" htmlFor="cp" className="mt-5">
+                    <input
+                      id="cp"
+                      name="cp"
+                      required
+                      autoComplete="postal-code"
+                      inputMode="numeric"
+                      pattern="[0-9]{5}"
+                      maxLength={5}
+                      title="Code postal à 5 chiffres"
+                      placeholder="35000"
+                      className="field"
+                    />
+                  </Field>
+                </fieldset>
+
+                <fieldset hidden={step !== 2} className={`grid gap-4 sm:grid-cols-2 ${step === 2 ? 'step-in' : ''}`}>
+                  <legend className="display mb-6 text-2xl sm:text-3xl">Où pouvons-nous vous joindre ?</legend>
+                  <Field label="Nom complet" htmlFor="nom">
+                    <input id="nom" name="nom" required autoComplete="name" placeholder="Jean Dupont" className="field" />
+                  </Field>
+                  <Field label="Téléphone" htmlFor="tel">
+                    <input
+                      id="tel"
+                      name="tel"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="06 00 00 00 00"
+                      className="field"
+                    />
+                  </Field>
+                  <Field label="E-mail" htmlFor="email" className="sm:col-span-2">
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder="jean.dupont@email.com"
+                      className="field"
+                    />
+                  </Field>
+                  <Field label="Précisions (facultatif)" htmlFor="message" className="sm:col-span-2">
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={2}
+                      placeholder="Surface, type de chauffage actuel, délai souhaité…"
+                      className="field resize-none"
+                    />
+                  </Field>
+                </fieldset>
+              </div>
+
+              <p role="alert" className="mt-3 min-h-5 text-sm text-lime">
+                {error}
+              </p>
+
+              <div className="mt-3 flex gap-2.5">
+                {step > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError('')
+                      setStep(step - 1)
+                    }}
+                    aria-label="Étape précédente"
+                    className="btn btn-ghost !px-0 aspect-square"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+                <button type="submit" className="btn btn-primary flex-1">
+                  {step < 2 ? 'Continuer' : DEVIS.submit}
                   <ArrowRight className="arrow h-4 w-4" aria-hidden="true" />
                 </button>
-                <p className="mt-4 text-center text-xs leading-relaxed text-white/45">
-                  Vos informations servent uniquement à traiter votre demande.
-                </p>
               </div>
+              <p className="mt-4 text-center text-xs leading-relaxed text-white/45">
+                Vos informations servent uniquement à traiter votre demande.
+              </p>
             </form>
           )}
         </div>

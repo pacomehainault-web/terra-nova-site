@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
 import { Nav } from './components/Nav'
+import { Preloader } from './components/Preloader'
+import { Marquee } from './components/Marquee'
+import { MobileBar } from './components/MobileBar'
 import { Hero } from './components/Hero'
 import { Methode } from './components/Methode'
 import { Prestations } from './components/Prestations'
@@ -39,6 +42,7 @@ function App() {
 
   return (
     <>
+      <Preloader />
       <a
         href="#contenu"
         className="btn btn-primary fixed left-4 top-4 z-[60] -translate-y-24 focus-visible:translate-y-0"
@@ -48,6 +52,7 @@ function App() {
       <Nav />
       <main id="contenu">
         <Hero />
+        <Marquee />
         <Methode />
         <Prestations />
         <Aides />
@@ -57,6 +62,7 @@ function App() {
         <Devis />
       </main>
       <Footer />
+      <MobileBar />
     </>
   )
 }

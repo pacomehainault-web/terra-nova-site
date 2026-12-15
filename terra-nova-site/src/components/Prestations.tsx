@@ -1,164 +1,149 @@
-import { useEffect, useRef, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { PRESTATIONS } from '../content'
-import { clamp, pinProgress, prefersReducedMotion, range, track } from '../lib/scroll'
+import { clamp, pinProgress, scrollToTarget, track } from '../lib/scroll'
 import { SectionHead } from './ui'
+import { House } from './House'
 
-const TOTAL = PRESTATIONS.items.length
-const FOCUS = 0.6 // ligne de mise au point, en fraction de la largeur d'écran
+const ITEMS = PRESTATIONS.items
+const TOTAL = ITEMS.length
 
 /**
- * Le moment de scroll du site : sur ordinateur, la section s'épingle et les
- * six métiers défilent de côté. Sur téléphone et tablette, c'est un carrousel
- * que l'on fait glisser au doigt, sans détourner le défilement.
+ * Le moment de scroll du site : la maison se rénove. La scène s'épingle et
+ * chaque cran de défilement allume un poste de travaux sur le plan, avec sa
+ * fiche. Fonctionne à l'identique sur téléphone (plan en haut, fiche dessous).
  */
 export function Prestations() {
-  const section = useRef<HTMLElement>(null)
-  const trackEl = useRef<HTMLOListElement>(null)
-  const bar = useRef<HTMLSpanElement>(null)
-  const now = useRef<HTMLSpanElement>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const rail = useRef<HTMLSpanElement>(null)
+  const [step, setStep] = useState(0)
 
   useEffect(() => {
-    const sec = section.current
-    const row = trackEl.current
-    if (!sec || !row) return
-    const cards = Array.from(row.children) as HTMLElement[]
-    const imgs = cards.map((c) => c.querySelector('img') as HTMLImageElement)
-    const wide = matchMedia('(min-width: 1024px)')
-    const calm = prefersReducedMotion()
-    let current = -1
-
-    const readout = (k: number, index: number) => {
-      if (bar.current) bar.current.style.transform = `scaleX(${k})`
-      if (index !== current && now.current) {
-        current = index
-        now.current.textContent = String(index + 1).padStart(2, '0')
-      }
-    }
-
-    const reset = () => {
-      row.style.transform = ''
-      cards.forEach((c, i) => {
-        c.style.opacity = ''
-        c.style.transform = ''
-        imgs[i].style.transform = ''
-      })
-    }
-
-    // Ordinateur : le défilement vertical fait glisser la rangée
-    const stopPin = track(sec, (rect, vh, vw) => {
-      if (!wide.matches) return
-      const k = range(pinProgress(rect, vh), 0.03, 0.97)
-      const travel = Math.max(0, row.offsetLeft + row.offsetWidth - vw + 40)
-      row.style.transform = `translate3d(${-k * travel}px, 0, 0)`
-      const rects = cards.map((c) => c.getBoundingClientRect()) // lire, puis écrire
-      rects.forEach((r, i) => {
-        const off = (r.left + r.width / 2 - vw * FOCUS) / vw
-        const a = clamp(Math.abs(off) * 1.5)
-        cards[i].style.opacity = String(1 - a * 0.6)
-        cards[i].style.transform = `scale(${1 - a * 0.06})`
-        if (!calm) imgs[i].style.transform = `translate3d(${off * -50}px, 0, 0) scale(1.14)`
-      })
-      readout(k, Math.round(k * (TOTAL - 1)))
+    const el = stage.current
+    if (!el) return
+    let current = 0
+    return track(el, (rect, vh) => {
+      const p = pinProgress(rect, vh)
+      if (rail.current) rail.current.style.transform = `scaleX(${p})`
+      const next = Math.min(TOTAL - 1, Math.floor(p * TOTAL))
+      if (next === current) return
+      current = next
+      setStep(next) // seulement quand on change d'étape
     })
-
-    // Téléphone : le compteur suit le glissement du doigt
-    const onSwipe = () => {
-      if (wide.matches) return
-      const max = row.scrollWidth - row.clientWidth
-      const k = max > 0 ? clamp(row.scrollLeft / max) : 0
-      readout(k, Math.round(k * (TOTAL - 1)))
-    }
-    const onMode = () => {
-      current = -1
-      reset()
-      row.scrollLeft = 0
-      onSwipe()
-    }
-    row.addEventListener('scroll', onSwipe, { passive: true })
-    wide.addEventListener('change', onMode)
-    onSwipe()
-
-    return () => {
-      stopPin()
-      row.removeEventListener('scroll', onSwipe)
-      wide.removeEventListener('change', onMode)
-      reset()
-    }
   }, [])
 
+  const goTo = (i: number) => {
+    const el = stage.current
+    if (!el) return
+    const top = el.getBoundingClientRect().top + window.scrollY
+    scrollToTarget(top + clamp((i + 0.5) / TOTAL) * (el.offsetHeight - window.innerHeight))
+  }
+
   return (
-    <section
-      id="prestations"
-      ref={section}
-      aria-labelledby="prestations-titre"
-      className="relative bg-ink lg:h-[430svh]"
-    >
-      <div className="py-24 lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center lg:overflow-hidden lg:py-0">
-        <div className="relative z-10 px-5 sm:px-8 lg:flex lg:h-full lg:w-[36vw] lg:shrink-0 lg:flex-col lg:justify-center lg:bg-ink lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 lg:pt-16">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-full hidden w-24 bg-gradient-to-r from-ink to-transparent lg:block"
-          />
-          <SectionHead
-            id="prestations-titre"
-            eyebrow={PRESTATIONS.eyebrow}
-            start={PRESTATIONS.titleStart}
-            accent={PRESTATIONS.titleAccent}
-            sub={PRESTATIONS.sub}
-          />
-          <div data-reveal style={{ '--i': 3 } as CSSProperties} className="mt-9 flex items-center gap-6">
-            <a href="#devis" className="btn btn-ghost">
-              {PRESTATIONS.cta}
-              <ArrowRight className="arrow h-4 w-4" aria-hidden="true" />
-            </a>
-            <p aria-hidden="true" className="flex items-center gap-3 whitespace-nowrap text-xs font-semibold tabular-nums tracking-[0.14em] text-white/50">
-              <span>
-                <span ref={now} className="text-white">
-                  01
-                </span>{' '}
-                / 0{TOTAL}
-              </span>
-              <span className="relative h-px w-14 bg-white/15 sm:w-20">
-                <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-lime" />
-              </span>
+    <section id="prestations" aria-labelledby="prestations-titre" className="relative bg-ink">
+      <div className="blueprint pointer-events-none absolute inset-0" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-7xl px-5 pb-4 pt-24 sm:px-8 lg:pt-36">
+        <SectionHead
+          id="prestations-titre"
+          eyebrow={PRESTATIONS.eyebrow}
+          start={PRESTATIONS.titleStart}
+          accent={PRESTATIONS.titleAccent}
+          sub={PRESTATIONS.sub}
+          className="max-w-3xl"
+        />
+      </div>
+
+      <div ref={stage} className="relative h-[520svh] lg:h-[560svh]">
+        <div className="sticky top-0 flex h-svh flex-col overflow-hidden px-5 pb-[5.25rem] pt-20 sm:px-8 sm:pt-24 lg:pb-8">
+          <div className="mx-auto grid min-h-0 w-full max-w-7xl flex-1 grid-rows-[minmax(0,1fr)_auto] gap-4 lg:grid-cols-[5fr_7fr] lg:grid-rows-1 lg:gap-12">
+            {/* Le plan */}
+            <figure className="relative flex min-h-0 items-center justify-center lg:order-2">
+              <House active={ITEMS[step].zone} className="h-full max-h-full w-full" />
+              <figcaption className="readout absolute left-0 top-0 text-white/40">{PRESTATIONS.figure}</figcaption>
+            </figure>
+
+            {/* Les fiches : une seule visible à la fois */}
+            <div className="relative h-[14.5rem] sm:h-[14rem] lg:order-1 lg:h-auto">
+              {ITEMS.map((item, i) => (
+                <article
+                  key={item.zone}
+                  aria-hidden={i !== step}
+                  className={`stage-card absolute inset-0 flex flex-col lg:justify-center ${i === step ? 'is-active' : ''}`}
+                >
+                  <p className="readout flex items-center gap-3 text-lime">
+                    <span className="text-white/40">
+                      0{i + 1} / 0{TOTAL}
+                    </span>
+                    {item.label}
+                  </p>
+                  <h3 className="display mt-3 text-[1.625rem] leading-[1.05] sm:text-4xl lg:mt-5 lg:text-[3.25rem] lg:[@media(max-height:740px)]:text-[2.375rem]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-white/60 lg:mt-5 lg:text-[1.0625rem]">
+                    {item.text}
+                  </p>
+
+                  <div className="mt-4 flex items-end gap-6 lg:mt-10 lg:[@media(max-height:740px)]:mt-5">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      width={640}
+                      height={665}
+                      loading="lazy"
+                      decoding="async"
+                      className="hidden h-36 w-48 rounded-2xl object-cover lg:block lg:[@media(max-height:740px)]:h-24 lg:[@media(max-height:740px)]:w-32"
+                    />
+                    {item.stat && (
+                      <p className="flex items-baseline gap-3 lg:block">
+                        <span className="display whitespace-nowrap text-3xl text-lime lg:text-5xl">{item.stat.value}</span>
+                        <span className="block max-w-[14rem] text-[0.8125rem] leading-snug text-white/55 lg:mt-2">
+                          {item.stat.label}
+                          <sup>*</sup>
+                        </span>
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Rail de progression : six crans cliquables */}
+          <div className="mx-auto mt-4 w-full max-w-7xl lg:mt-6">
+            <div className="relative h-px bg-white/12">
+              <span ref={rail} className="absolute inset-0 origin-left scale-x-0 bg-lime" />
+            </div>
+            <div className="mt-3 flex items-start justify-between gap-2">
+              <ol className="flex flex-1 gap-1 sm:gap-6">
+                {ITEMS.map((item, i) => (
+                  <li key={item.zone} className="flex-1 lg:flex-none">
+                    <button
+                      type="button"
+                      onClick={() => goTo(i)}
+                      aria-current={i === step ? 'step' : undefined}
+                      className={`readout w-full py-1 text-left transition-colors duration-300 ${
+                        i === step ? 'text-white' : 'text-white/35 hover:text-white/70'
+                      }`}
+                    >
+                      <span className="lg:hidden">0{i + 1}</span>
+                      <span className="hidden lg:inline">
+                        0{i + 1} {item.label}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <a href="#devis" className="readout hidden items-center gap-2 py-1 text-lime sm:inline-flex">
+                {PRESTATIONS.cta}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+            <p className="mt-1 text-[0.6875rem] leading-snug text-white/35" style={{ minHeight: '1.8em' } as CSSProperties}>
+              {ITEMS[step].stat ? `* ${PRESTATIONS.statNote}` : ''}
             </p>
           </div>
         </div>
-
-        <ol
-          ref={trackEl}
-          className="no-scrollbar mt-12 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 sm:scroll-px-8 sm:gap-6 sm:px-8 lg:mt-0 lg:w-max lg:shrink-0 lg:snap-none lg:gap-7 lg:overflow-visible lg:px-0 lg:pl-20 lg:pt-16 lg:will-change-transform"
-        >
-          {PRESTATIONS.items.map((item, i) => (
-            <li
-              key={item.label}
-              className="w-[78vw] max-w-[21rem] shrink-0 snap-start lg:w-[clamp(17rem,23vw,22rem)] lg:max-w-none lg:origin-bottom"
-            >
-              <article>
-                <div className="aspect-[4/5] overflow-hidden rounded-[28px] bg-ink-2 lg:[@media(max-height:800px)]:aspect-[5/4.6]">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    width={640}
-                    height={665}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="mt-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-lime">
-                  <span className="tabular-nums text-white/40">0{i + 1}</span>
-                  {item.label}
-                </p>
-                <h3 className="mt-3 text-[1.375rem] font-medium leading-[1.15] tracking-[-0.025em] text-white">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-white/55">{item.text}</p>
-              </article>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )

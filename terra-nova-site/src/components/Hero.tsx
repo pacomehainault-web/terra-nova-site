@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowRight, Phone } from 'lucide-react'
 import { BRAND, HERO, STATS } from '../content'
 import { Counter, ParallaxImage } from './ui'
+import { todayHours } from '../lib/today'
 
 const d = (ms: number) => ({ '--d': ms }) as CSSProperties
 
@@ -10,10 +11,23 @@ export function Hero() {
 
   return (
     <section id="accueil" className="relative bg-ink px-5 pb-20 pt-32 sm:px-8 sm:pt-40 lg:pb-28">
-      <div className="mx-auto max-w-7xl">
-        <p className="eyebrow enter-up" style={d(250)}>
-          {HERO.eyebrow}
-        </p>
+      <div className="blueprint pointer-events-none absolute inset-x-0 top-0 h-[70rem] max-h-full" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="flex items-start justify-between gap-6">
+          <p className="eyebrow enter-up" style={d(250)}>
+            {HERO.eyebrow}
+          </p>
+          <dl className="readout enter-up hidden gap-x-10 text-white/45 sm:flex" style={d(450)}>
+            <div>
+              <dt>Agences</dt>
+              <dd className="mt-1 text-white/85">Rennes · Angers · Cholet</dd>
+            </div>
+            <div>
+              <dt>Aujourd'hui</dt>
+              <dd className="mt-1 text-white/85">{todayHours()}</dd>
+            </div>
+          </dl>
+        </div>
 
         <h1 className="display display-hero mt-6 max-w-[14ch] sm:mt-8">
           {words.map((word, i) => (
@@ -46,7 +60,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="enter-fade mt-12 sm:mt-16" style={d(900)}>
+        <div className="crop-marks enter-fade relative mt-12 sm:mt-16" style={d(900)}>
           <ParallaxImage
             src={HERO.image}
             alt={HERO.imageAlt}
@@ -61,10 +75,10 @@ export function Hero() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/70 to-transparent"
             />
-            <p className="absolute bottom-5 left-5 text-xs font-semibold uppercase tracking-[0.16em] text-white/85 sm:bottom-7 sm:left-8">
-              {HERO.imageCaption}
+            <p className="readout absolute bottom-5 left-5 text-white/85 sm:bottom-7 sm:left-8">
+              Fig. 00 — {HERO.imageCaption}
             </p>
-            <p className="absolute bottom-5 right-5 hidden text-xs font-semibold uppercase tracking-[0.16em] text-white/85 sm:bottom-7 sm:right-8 sm:block">
+            <p className="readout absolute bottom-5 right-5 hidden text-white/85 sm:bottom-7 sm:right-8 sm:block">
               {HERO.ctaNote}
             </p>
           </ParallaxImage>
