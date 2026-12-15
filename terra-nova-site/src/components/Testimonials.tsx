@@ -1,89 +1,49 @@
-import { useRef } from 'react'
-import { useGSAP } from '@gsap/react'
-import { gsap } from '../lib/gsap'
-import { Quote, Star } from 'lucide-react'
-
-const TESTIMONIALS = [
-  {
-    name: 'S. SAULOUP',
-    date: '10.05.2024',
-    text: "Nous avons effectué l'isolation des combles, la pose d'une pompe à chaleur et d'un ballon thermodynamique, tout a été réalisé en 2 jours et demi. Nous sommes très satisfaits du travail et une très bonne équipe. Nous recommandons.",
-  },
-  {
-    name: 'C. GILLES',
-    date: '1 semaine',
-    text: "Installation de ma pompe à chaleur, bon accompagnement de l'équipe commerciale ainsi que l'équipe technique dans le suivi de chantier. Cela répond à mes attentes. N'hésitez pas à les contacter.",
-  },
-  {
-    name: 'T. POULAIN',
-    date: '10.08.2024',
-    text: "Équipe agréable et souriante. Une propreté irréprochable lors de l'installation et un accompagnement au projet de pompe à chaleur irréprochable. On est content de l'entreprise et de leurs bonnes volontés. On recommande.",
-  },
-  {
-    name: 'C. SORIANO',
-    date: '23.06.2024',
-    text: 'Cette entreprise a un bon professionnalisme, très satisfait de leur prestation. Prêt à se déplacer en cas de petite panne. Bonne entreprise je recommande.',
-  },
-]
+import type { CSSProperties } from 'react'
+import { Star } from 'lucide-react'
+import { TESTIMONIALS } from '../content'
+import { SectionHead } from './ui'
 
 export function Testimonials() {
-  const scope = useRef<HTMLDivElement>(null)
-
-  useGSAP(
-    () => {
-      gsap.from('[data-testimonial]', {
-        y: 40,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: scope.current,
-          start: 'top 75%',
-        },
-      })
-    },
-    { scope },
-  )
-
   return (
-    <section id="temoignages" ref={scope} className="relative px-4 py-24 sm:px-6 lg:py-32">
-      <div className="mx-auto mb-16 max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
-          Ils nous font confiance
-        </p>
-        <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-          La satisfaction de nos clients, notre priorité
-        </h2>
-        <div className="mt-5 flex items-center justify-center gap-1">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} className="h-5 w-5 fill-amber-400 text-amber-400" />
-          ))}
-        </div>
-      </div>
+    <section
+      id="temoignages"
+      aria-labelledby="temoignages-titre"
+      className="on-paper bg-paper px-5 pt-24 text-ink sm:px-8 lg:pt-36"
+    >
+      <div className="mx-auto max-w-7xl">
+        <SectionHead
+          id="temoignages-titre"
+          eyebrow={TESTIMONIALS.eyebrow}
+          start={TESTIMONIALS.titleStart}
+          accent={TESTIMONIALS.titleAccent}
+          className="max-w-3xl"
+        />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2">
-        {TESTIMONIALS.map((t) => (
-          <div
-            key={t.name}
-            data-testimonial
-            className="glass relative flex flex-col gap-5 rounded-3xl p-8"
-          >
-            <Quote className="h-8 w-8 text-emerald-500/40" />
-            <p className="text-white/80 leading-relaxed">"{t.text}"</p>
-            <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-5">
-              <div>
-                <p className="font-bold text-white">{t.name}</p>
-                <p className="text-xs text-white/50">{t.date}</p>
-              </div>
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
+        <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:mt-20 lg:gap-5">
+          {TESTIMONIALS.items.map((item, i) => (
+            <li key={item.name} data-reveal style={{ '--i': i % 2 } as CSSProperties}>
+              <figure className="flex h-full flex-col rounded-[28px] bg-paper-2 p-7 sm:p-10">
+                <div className="flex gap-1 text-ink" role="img" aria-label="Note : 5 étoiles sur 5">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Star key={s} className="h-4 w-4 fill-current" strokeWidth={0} aria-hidden="true" />
+                  ))}
+                </div>
+                <blockquote className="mt-6 text-lg leading-relaxed tracking-[-0.015em] sm:text-xl sm:leading-relaxed">
+                  « {item.text} »
+                </blockquote>
+                <figcaption className="mt-auto flex items-center gap-3 pt-8 text-sm font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-xs text-lime"
+                  >
+                    {item.name.charAt(0)}
+                  </span>
+                  {item.name}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
