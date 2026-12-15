@@ -21,8 +21,8 @@ export const BRAND = {
 export const NAV = [
   { label: 'Méthode', href: '#methode' },
   { label: 'Prestations', href: '#prestations' },
-  { label: 'Aides', href: '#aides' },
   { label: 'Qui sommes-nous', href: '#qui-sommes-nous' },
+  { label: 'Aides', href: '#aides' },
   { label: 'FAQ', href: '#faq' },
 ]
 
@@ -73,68 +73,78 @@ export const PRESTATIONS = {
   eyebrow: 'Nos prestations',
   titleStart: 'Six métiers, une seule',
   titleAccent: 'ambition',
-  sub: "Faites défiler : la maison se rénove sous vos yeux, poste par poste, dans l'ordre d'un vrai chantier.",
-  figure: 'Fig. 01 — Maison type, vue en façade',
-  cta: 'Demander un devis',
-  /* Chiffres ADEME : répartition des déperditions de chaleur d'une maison
-     non isolée construite avant 1974. À revérifier avant mise en ligne. */
-  statNote: "Déperditions de chaleur d'une maison non isolée d'avant 1974. Source : ADEME.",
+  sub: "De l'isolation à l'énergie solaire, chaque pôle d'expertise est pensé pour maximiser vos économies d'énergie.",
+  cta: 'Demander un devis gratuit',
   items: [
     {
-      zone: 'isolation',
       label: 'Isolation',
       title: "L'enveloppe thermique qui change tout",
-      text: "Combles, murs intérieurs et isolation par l'extérieur, traités avec précision par nos équipes RGE.",
-      stat: { value: '20 à 25 %', label: 'de la chaleur s’échappe par les murs' },
+      text: 'Une maison bien isolée garde sa chaleur en hiver et sa fraîcheur en été. Nos équipes RGE traitent chaque paroi avec précision.',
+      points: ['Combles', 'Murs intérieurs', "Isolation par l'extérieur"],
       image: isolationImg,
       alt: 'Technicien posant de la laine isolante entre des montants en bois',
     },
     {
-      zone: 'toiture',
       label: 'Toiture & Façade',
       title: 'Une protection totale, du faîtage aux fondations',
-      text: "Rénovation de couverture et isolation thermique par l'extérieur, pour une enveloppe durablement transformée.",
-      stat: { value: '25 à 30 %', label: 'de la chaleur s’échappe par le toit' },
+      text: 'Nous rénovons la couverture et les façades de votre maison pour une enveloppe durablement transformée.',
+      points: ['Rénovation de couverture', "Isolation thermique par l'extérieur"],
       image: toitureImg,
       alt: 'Toiture rénovée vue de près',
     },
     {
-      zone: 'menuiseries',
       label: 'Menuiseries',
       title: "Des ouvertures qui isolent autant qu'elles subliment",
-      text: "Fenêtres double et triple vitrage, portes d'entrée isolantes, sur mesure et posées par nos artisans.",
-      stat: { value: '10 à 15 %', label: 'de la chaleur s’échappe par les fenêtres' },
+      text: 'Des fenêtres et des portes fabriquées sur mesure et posées par nos artisans.',
+      points: ['Fenêtres double et triple vitrage', "Portes d'entrée isolantes", 'Fabrication sur mesure'],
       image: menuiserieImg,
       alt: "Porte d'entrée contemporaine dans une façade en pierre",
     },
     {
-      zone: 'chauffage',
       label: 'Chauffage & Ventilation',
       title: 'Un confort thermique qui allège vos factures',
-      text: 'Pompes à chaleur air/eau, systèmes thermodynamiques et ventilation double flux, sans jamais sacrifier le confort.',
-      stat: { value: '20 à 25 %', label: 'de la chaleur part avec l’air renouvelé et les fuites' },
+      text: 'Un chauffage plus économe et un air sain dans toute la maison, sans jamais sacrifier le confort.',
+      points: ['Pompes à chaleur air/eau', 'Systèmes thermodynamiques', 'Ventilation double flux'],
       image: ventilationImg,
       alt: "Pose d'une grille de ventilation",
     },
     {
-      zone: 'eau',
       label: 'Eau chaude sanitaire',
       title: "L'eau chaude à volonté, sans alourdir vos charges",
-      text: 'Ballons thermodynamiques et chauffe-eau solaires, pour une eau chaude produite en toute autonomie.',
-      stat: null,
+      text: 'Une eau chaude produite en toute autonomie, avec des équipements qui consomment moins.',
+      points: ['Ballons thermodynamiques', 'Chauffe-eau solaires'],
       image: eauChaudeImg,
       alt: 'Ballon d’eau chaude intégré dans un placard',
     },
     {
-      zone: 'solaire',
       label: 'Énergie solaire',
       title: 'Produisez votre propre électricité verte',
-      text: 'Panneaux photovoltaïques de dernière génération, dimensionnés et posés par nos experts certifiés.',
-      stat: null,
+      text: 'Des panneaux de dernière génération, dimensionnés pour votre toit et posés par nos experts certifiés.',
+      points: ['Panneaux photovoltaïques', 'Étude et dimensionnement', 'Pose par nos équipes certifiées'],
       image: solaireImg,
       alt: 'Panneaux solaires sur une toiture en tuiles',
     },
   ],
+}
+
+/* Chiffres ADEME : répartition des déperditions de chaleur d'une maison
+   non isolée construite avant 1974. À revérifier avant mise en ligne. */
+export const CHALEUR = {
+  eyebrow: 'Comprendre',
+  titleStart: "Par où s'échappe la chaleur de votre",
+  titleAccent: 'maison',
+  titleEnd: ' ?',
+  sub: "Dans une maison mal isolée, une grande partie du chauffage que vous payez part directement dehors. Voici par où.",
+  figure: 'Fig. 01 — Maison non isolée',
+  losses: [
+    { zone: 'toiture', n: 1, value: '25 à 30 %', label: 'par le toit', x: 300, y: 185 },
+    { zone: 'isolation', n: 2, value: '20 à 25 %', label: 'par les murs', x: 150, y: 365 },
+    { zone: 'chauffage', n: 3, value: '20 à 25 %', label: "par l'air renouvelé et les fuites", x: 330, y: 62 },
+    { zone: 'menuiseries', n: 4, value: '10 à 15 %', label: 'par les fenêtres', x: 543, y: 309 },
+  ],
+  note: "Répartition moyenne des déperditions d'une maison non isolée construite avant 1974. Source : ADEME.",
+  conclusion: "Bonne nouvelle : chacune de ces fuites a sa solution, et c'est notre métier.",
+  cta: 'Voir nos solutions',
 }
 
 export const MARQUEE = ['Isoler', 'Chauffer', 'Ventiler', 'Produire', 'Protéger']

@@ -15,9 +15,9 @@ export function Testimonials() {
     <section
       id="temoignages"
       aria-labelledby="temoignages-titre"
-      className="on-paper bg-paper px-5 pt-24 text-ink sm:px-8 lg:pt-36"
+      className="on-paper bg-paper px-5 text-ink sm:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl border-t border-ink/12 pt-24 lg:pt-36">
         <SectionHead
           id="temoignages-titre"
           eyebrow={TESTIMONIALS.eyebrow}

@@ -38,9 +38,9 @@ const wave = (x: number, y: number, dx: number, dy: number) => {
   return `${d} L${tx} ${ty} M${tx - dx * 8 + nx * 5} ${ty - dy * 8 + ny * 5} L${tx} ${ty} L${tx - dx * 8 - nx * 5} ${ty - dy * 8 - ny * 5} M${ex} ${ey}`
 }
 
-function Zone({ id, active, children }: { id: string; active: string; children: ReactNode }) {
+function Zone({ id, active, children }: { id: string; active: string[]; children: ReactNode }) {
   return (
-    <g data-zone={id} className={active === id ? 'on' : undefined}>
+    <g data-zone={id} className={active.includes(id) ? 'on' : undefined}>
       {children}
     </g>
   )
@@ -55,14 +55,22 @@ const WINDOWS = [
   { x: 228, y: 384, w: 58, h: 58 },
 ]
 
-export function House({ active, className = '' }: { active: string; className?: string }) {
+export function House({
+  active,
+  markers = [],
+  className = '',
+}: {
+  active: string[]
+  markers?: { n: number; x: number; y: number }[]
+  className?: string
+}) {
   return (
     <svg
       viewBox="96 34 692 504"
       className={`house ${className}`}
       data-reveal="draw"
       role="img"
-      aria-label="Schéma d'une maison : isolation, toiture et façade, menuiseries, chauffage et ventilation, eau chaude, panneaux solaires."
+      aria-label="Schéma d'une maison : la chaleur s'échappe par le toit, les murs, les fenêtres et l'air renouvelé."
     >
       {/* Repères du plan */}
       <g className="decor">
@@ -179,6 +187,16 @@ export function House({ active, className = '' }: { active: string; className?: 
           <path d="M688 114L548 208" />
         </g>
       </Zone>
+
+      {/* Pastilles numérotées, reprises dans la légende */}
+      {markers.map((m) => (
+        <g key={m.n} className="marker">
+          <circle cx={m.x} cy={m.y} r="19" />
+          <text x={m.x} y={m.y + 7} textAnchor="middle">
+            {m.n}
+          </text>
+        </g>
+      ))}
     </svg>
   )
 }

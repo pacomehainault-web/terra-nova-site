@@ -6,6 +6,7 @@ import { MobileBar } from './components/MobileBar'
 import { Hero } from './components/Hero'
 import { Methode } from './components/Methode'
 import { Prestations } from './components/Prestations'
+import { Chaleur } from './components/Chaleur'
 import { Aides } from './components/Aides'
 import { About } from './components/About'
 import { Testimonials } from './components/Testimonials'
@@ -45,7 +46,7 @@ function App() {
       <Preloader />
       <a
         href="#contenu"
-        className="btn btn-primary fixed left-4 top-4 z-[60] -translate-y-24 focus-visible:translate-y-0"
+        className="btn btn-primary sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[60]"
       >
         Aller au contenu
       </a>
@@ -54,9 +55,10 @@ function App() {
         <Hero />
         <Marquee />
         <Methode />
+        <Chaleur />
         <Prestations />
-        <Aides />
         <About />
+        <Aides />
         <Testimonials />
         <Faq />
         <Devis />

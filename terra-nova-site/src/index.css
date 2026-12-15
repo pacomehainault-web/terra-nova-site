@@ -358,6 +358,17 @@
   }
 }
 
+/* Pastilles numérotées */
+.house .marker circle {
+  fill: var(--color-lime);
+  stroke: var(--color-ink);
+  stroke-width: 4;
+}
+.house .marker text {
+  fill: var(--color-ink);
+  font: 700 20px var(--font-sans);
+}
+
 /* Fiches de la scène : fondu croisé d'une étape à l'autre */
 .stage-card {
   opacity: 0;
