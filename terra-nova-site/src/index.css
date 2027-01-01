@@ -95,7 +95,7 @@
   }
   .display-hero {
     font-size: clamp(2.75rem, 7.2vw, 6.5rem);
-    line-height: 0.96;
+    line-height: 1.05;
   }
   .display-section {
     font-size: clamp(2.125rem, 4.6vw, 4rem);
@@ -207,9 +207,9 @@
 /* Petites légendes techniques : numéros de figure, compteurs, horaires */
 .readout {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
@@ -367,6 +367,14 @@
 .house .marker text {
   fill: var(--color-ink);
   font: 700 20px var(--font-sans);
+}
+/* sur téléphone le dessin rétrécit : les pastilles grossissent pour rester lisibles */
+@media (max-width: 639px) {
+  .house .marker {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.5);
+  }
 }
 
 /* Fiches de la scène : fondu croisé d'une étape à l'autre */
@@ -541,6 +549,28 @@
 }
 
 /* ── Plan des agences ──────────────────────────────────────────────────── */
+/* textes de la carte, en unités du dessin : plus grands sur petit écran */
+.map-sea {
+  font: italic 400 15px var(--font-serif);
+}
+.map-town {
+  font: 500 11px var(--font-sans);
+}
+.map-city {
+  font: 600 16px var(--font-sans);
+  letter-spacing: -0.02em;
+}
+@media (max-width: 639px) {
+  .map-sea {
+    font-size: 19px;
+  }
+  .map-town {
+    font-size: 15px;
+  }
+  .map-city {
+    font-size: 21px;
+  }
+}
 @keyframes ping {
   0% {
     transform: scale(1);

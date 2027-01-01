@@ -12,9 +12,9 @@ const alreadySeen = () => {
   }
 }
 
-/** Écran d'ouverture : une seconde, une fois par visite, puis le rideau se lève. */
+/** Écran d'ouverture : une seconde, une fois par visite (jamais sur un lien direct), puis le rideau se lève. */
 export function Preloader() {
-  const [show, setShow] = useState(() => !prefersReducedMotion() && !alreadySeen())
+  const [show, setShow] = useState(() => !prefersReducedMotion() && !alreadySeen() && window.location.hash.length < 2)
   const [leaving, setLeaving] = useState(false)
   const count = useRef<HTMLSpanElement>(null)
   const bar = useRef<HTMLSpanElement>(null)
@@ -61,7 +61,7 @@ export function Preloader() {
       <span className="relative mt-8 block h-px w-[min(60vw,22rem)] bg-white/12">
         <span ref={bar} className="absolute inset-0 origin-left scale-x-0 bg-lime" />
       </span>
-      <p className="readout mt-4 flex w-[min(60vw,22rem)] justify-between text-white/45">
+      <p className="readout mt-4 flex w-[min(60vw,22rem)] justify-between text-white/60">
         <span>Rénovation énergétique</span>
         <span ref={count}>000</span>
       </p>

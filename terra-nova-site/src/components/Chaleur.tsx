@@ -27,7 +27,7 @@ export function Chaleur() {
 
         <div className="mt-12 grid items-center gap-10 lg:mt-16 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <figure className="relative">
-            <figcaption className="readout text-white/40">{CHALEUR.figure}</figcaption>
+            <figcaption className="readout text-white/60">{CHALEUR.figure}</figcaption>
             <House
               active={CHALEUR.losses.map((l) => l.zone)}
               markers={CHALEUR.losses}
@@ -57,7 +57,7 @@ export function Chaleur() {
                 </li>
               ))}
             </ol>
-            <p data-reveal className="mt-5 text-sm leading-relaxed text-white/45">
+            <p data-reveal className="mt-5 text-sm leading-relaxed text-white/60">
               {CHALEUR.note}
             </p>
             <p data-reveal className="mt-8 text-xl font-medium leading-snug tracking-[-0.02em] text-white">

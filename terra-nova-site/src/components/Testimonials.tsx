@@ -36,31 +36,33 @@ export function Testimonials() {
             <span aria-hidden="true" className="serif !text-[6rem] !leading-[0.6] lg:!text-[11rem]">
               “
             </span>
-            <p className="readout text-ink/50">
+            <p className="readout text-ink/70">
               <span className="text-ink">0{index + 1}</span> / 0{ITEMS.length}
             </p>
           </div>
 
           <div className="flex min-h-[22rem] flex-col sm:min-h-[17rem]">
-            <figure key={index} className="step-in" aria-live="polite">
-              <div className="flex gap-1 text-ink" role="img" aria-label="Note : 5 étoiles sur 5">
-                {Array.from({ length: 5 }).map((_, s) => (
-                  <Star key={s} className="h-4 w-4 fill-current" strokeWidth={0} aria-hidden="true" />
-                ))}
-              </div>
-              <blockquote className="mt-6 text-[1.375rem] font-medium leading-[1.35] tracking-[-0.025em] sm:text-[1.75rem] lg:text-[2rem]">
-                {item.text}
-              </blockquote>
-              <figcaption className="mt-7 flex items-center gap-3 text-sm font-semibold">
-                <span
-                  aria-hidden="true"
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-xs text-lime"
-                >
-                  {item.name.charAt(0)}
-                </span>
-                {item.name}
-              </figcaption>
-            </figure>
+            <div aria-live="polite">
+              <figure key={index} className="step-in">
+                <div className="flex gap-1 text-ink" role="img" aria-label="Note : 5 étoiles sur 5">
+                  {Array.from({ length: 5 }).map((_, s) => (
+                    <Star key={s} className="h-4 w-4 fill-current" strokeWidth={0} aria-hidden="true" />
+                  ))}
+                </div>
+                <blockquote className="mt-6 text-[1.375rem] font-medium leading-[1.35] tracking-[-0.025em] sm:text-[1.75rem] lg:text-[2rem]">
+                  {item.text}
+                </blockquote>
+                <figcaption className="mt-7 flex items-center gap-3 text-sm font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-xs text-lime"
+                  >
+                    {item.name.charAt(0)}
+                  </span>
+                  {item.name}
+                </figcaption>
+              </figure>
+            </div>
 
             <div className="mt-auto flex items-center justify-between gap-4 pt-10">
               <div className="flex gap-1.5" aria-hidden="true">

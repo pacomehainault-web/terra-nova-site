@@ -17,7 +17,7 @@ export function Hero() {
           <p className="eyebrow enter-up" style={d(250)}>
             {HERO.eyebrow}
           </p>
-          <dl className="readout enter-up hidden gap-x-10 text-white/45 sm:flex" style={d(450)}>
+          <dl className="readout enter-up hidden gap-x-10 text-white/60 sm:flex" style={d(450)}>
             <div>
               <dt>Agences</dt>
               <dd className="mt-1 text-white/85">Rennes · Angers · Cholet</dd>

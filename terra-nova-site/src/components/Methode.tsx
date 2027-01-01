@@ -53,7 +53,7 @@ export function Methode() {
             >
               <span
                 aria-hidden="true"
-                className="readout relative z-10 flex h-[2.9375rem] w-[2.9375rem] shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-sm font-semibold tabular-nums text-ink/45 transition-colors duration-500 group-data-[lit]:border-ink group-data-[lit]:bg-ink group-data-[lit]:text-lime sm:h-[3.4375rem] sm:w-[3.4375rem] sm:text-base"
+                className="readout relative z-10 flex h-[2.9375rem] w-[2.9375rem] shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-sm font-semibold tabular-nums text-ink/70 transition-colors duration-500 group-data-[lit]:border-ink group-data-[lit]:bg-ink group-data-[lit]:text-lime sm:h-[3.4375rem] sm:w-[3.4375rem] sm:text-base"
               >
                 0{i + 1}
               </span>

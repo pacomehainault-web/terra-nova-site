@@ -53,7 +53,7 @@ export function About() {
 
         <div className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <figure data-reveal className="relative overflow-hidden rounded-[28px] border border-white/10 p-5 sm:p-7">
-            <figcaption className="readout relative flex justify-between text-white/45">
+            <figcaption className="readout relative flex justify-between text-white/60">
               <span>Fig. 03 — {ABOUT.agenciesTitle}</span>
               <span>Grand Ouest</span>
             </figcaption>
@@ -103,7 +103,7 @@ const HOME = ['35', '49']
 const TOWNS = [
   { name: 'Nantes', lat: 47.218, lon: -1.553 },
   { name: 'Laval', lat: 48.07, lon: -0.77 },
-  { name: 'Le Mans', lat: 48.0, lon: 0.2 },
+  { name: 'Le Mans', lat: 48.0, lon: 0.2, left: true },
   { name: 'Vannes', lat: 47.658, lon: -2.76 },
   { name: 'La Roche-sur-Yon', lat: 46.67, lon: -1.43 },
 ].map((t) => ({ ...t, ...project(t.lat, t.lon) }))
@@ -124,14 +124,14 @@ function AgencyMap({ focus }: { focus: string | null }) {
           <path key={dep.code} d={dep.d} fill={HOME.includes(dep.code) ? '#2a3323' : '#1c231d'} />
         ))}
       </g>
-      <text x="14" y="300" fill="rgb(255 255 255 / 0.3)" style={{ font: 'italic 400 15px var(--font-serif)' }}>
+      <text x="14" y="300" fill="rgb(255 255 255 / 0.5)" className="map-sea">
         Océan
-        <tspan x="14" dy="17">Atlantique</tspan>
+        <tspan x="14" dy="1.1em">Atlantique</tspan>
       </text>
       {TOWNS.map((t) => (
-        <g key={t.name} fill="rgb(255 255 255 / 0.42)">
+        <g key={t.name} fill="rgb(255 255 255 / 0.62)">
           <circle cx={t.x} cy={t.y} r="1.8" />
-          <text x={t.x + 6} y={t.y + 3.5} style={{ font: '500 10px var(--font-sans)' }}>
+          <text x={t.x + (t.left ? -6 : 6)} y={t.y + 3.5} textAnchor={t.left ? 'end' : 'start'} className="map-town">
             {t.name}
           </text>
         </g>
@@ -139,7 +139,7 @@ function AgencyMap({ focus }: { focus: string | null }) {
       <path d={outline} fill="rgb(195 216 44 / 0.1)" stroke="rgb(195 216 44 / 0.7)" strokeWidth="1" strokeDasharray="4 5" />
       {/* rose des vents */}
       <path d="M376 364V338M371 345l5-7 5 7" stroke="rgb(255 255 255 / 0.4)" strokeWidth="1" fill="none" />
-      <text x="362" y="364" textAnchor="middle" className="readout" fill="rgb(255 255 255 / 0.45)">
+      <text x="362" y="364" textAnchor="middle" className="map-town" fill="rgb(255 255 255 / 0.45)">
         N
       </text>
       {points.map((p) => {
@@ -158,7 +158,8 @@ function AgencyMap({ focus }: { focus: string | null }) {
               stroke="#0b0f0c"
               strokeWidth="3"
               paintOrder="stroke"
-              style={{ font: '600 16px var(--font-sans)', letterSpacing: '-0.02em', transition: 'fill 0.3s' }}
+              className="map-city"
+              style={{ transition: 'fill 0.3s' }}
             >
               {p.city}
             </text>

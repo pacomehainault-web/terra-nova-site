@@ -18,6 +18,26 @@ export const BRAND = {
   email: 'info@terranova-france.fr',
 }
 
+/* Données légales publiques de l'entreprise, relevées sur l'Annuaire des
+   Entreprises (recherche-entreprises.api.gouv.fr, SIREN 795 050 939). */
+export const LEGAL = {
+  name: 'TERRA NOVA',
+  form: 'société par actions simplifiée (SAS)',
+  address: '3 route de la Confluence, ZAC de Beuzon, 49000 Écouflant',
+  siren: '795 050 939',
+  siret: '795 050 939 00094',
+  ape: '71.12B (ingénierie, études techniques)',
+  vat: 'FR 41 795 050 939',
+  host: 'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (vercel.com)',
+}
+
+export type LegalSection = 'mentions' | 'confidentialite'
+
+export const LEGAL_PAGES: { id: LegalSection; title: string; href: string }[] = [
+  { id: 'mentions', title: 'Mentions légales', href: '/mentions-legales/' },
+  { id: 'confidentialite', title: 'Confidentialité & cookies', href: '/confidentialite/' },
+]
+
 export const NAV = [
   { label: 'Méthode', href: '#methode' },
   { label: 'Prestations', href: '#prestations' },
@@ -157,7 +177,7 @@ export const AIDES = {
   rgeText:
     "Terra Nova est une entreprise certifiée RGE (Reconnu Garant de l'Environnement). Cette certification permet aux ménages de toucher des aides financières de l'État lors de la réalisation de travaux de rénovation.",
   listTitle: 'Aides financières mobilisables',
-  list: ["Ma Prime Rénov'", "L'Éco-PTZ", 'Le chèque bois', 'La TVA à taux réduit'],
+  list: ["MaPrimeRénov'", "L'Éco-PTZ", 'Le chèque bois', 'La TVA à taux réduit'],
   note: 'Selon votre situation et vos travaux. Nous nous occupons de toutes les démarches administratives pour vous.',
 }
 
@@ -185,9 +205,9 @@ export const ABOUT = {
   ],
   agenciesTitle: 'Nos agences',
   agencies: [
-    { city: 'Rennes', address: "Rue Roland Moreno, ZA de l'Écopole", zip: '35530 Noyal-sur-Vilaine', lat: 48.11, lon: -1.52 },
-    { city: 'Angers', address: '3 route de la Confluence', zip: '49000 Écouflant', lat: 47.53, lon: -0.53 },
-    { city: 'Cholet', address: '1 place des Valérianes', zip: '49300 Cholet', lat: 47.06, lon: -0.88 },
+    { city: 'Rennes', address: "Rue Roland Moreno, ZA de l'Écopole", zip: '35530 Noyal-sur-Vilaine', lat: 48.1033, lon: -1.5201 },
+    { city: 'Angers', address: '3 route de la Confluence', zip: '49000 Écouflant', lat: 47.5041, lon: -0.5077 },
+    { city: 'Cholet', address: '1 place des Valérianes', zip: '49300 Cholet', lat: 47.0472, lon: -0.8478 },
   ],
 }
 
@@ -230,7 +250,7 @@ export const FAQ = {
     },
     {
       q: 'Quelles aides financières puis-je obtenir ?',
-      a: "Selon votre situation et vos travaux, vous pouvez être éligible à Ma Prime Rénov', à l'Éco-PTZ, au chèque bois ou à la TVA à taux réduit. Nous nous occupons de toutes les démarches administratives pour vous.",
+      a: "Selon votre situation et vos travaux, vous pouvez être éligible à MaPrimeRénov', à l'Éco-PTZ, au chèque bois ou à la TVA à taux réduit. Nous nous occupons de toutes les démarches administratives pour vous.",
     },
     {
       q: "Quels sont les délais d'intervention ?",

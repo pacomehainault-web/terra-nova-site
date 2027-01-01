@@ -23,7 +23,7 @@ export function Aides() {
           </div>
 
           <div>
-            <p data-reveal className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">
+            <p data-reveal className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/70">
               {AIDES.listTitle}
             </p>
             <ul className="mt-5">
@@ -34,7 +34,7 @@ export function Aides() {
                   style={{ '--i': i } as CSSProperties}
                   className="flex items-baseline gap-5 border-t border-ink/12 py-5 last:border-b sm:gap-8 sm:py-7"
                 >
-                  <span className="text-xs font-semibold tabular-nums tracking-[0.14em] text-ink/40">0{i + 1}</span>
+                  <span className="text-xs font-semibold tabular-nums tracking-[0.14em] text-ink/70">0{i + 1}</span>
                   <span className="display text-[1.75rem] sm:text-4xl lg:text-5xl">{aide}</span>
                 </li>
               ))}

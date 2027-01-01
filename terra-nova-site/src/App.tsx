@@ -13,7 +13,7 @@ import { Testimonials } from './components/Testimonials'
 import { Faq } from './components/Faq'
 import { Devis } from './components/Devis'
 import { Footer } from './components/Footer'
-import { scrollToTarget, startScroll } from './lib/scroll'
+import { jumpTo, scrollToTarget, startScroll } from './lib/scroll'
 import { watchReveals } from './lib/reveal'
 
 function App() {
@@ -33,6 +33,17 @@ function App() {
       requestAnimationFrame(() => scrollToTarget(hash === '#accueil' ? 0 : hash))
     }
     document.addEventListener('click', onClick)
+
+    // Arrivée directe sur une section : le navigateur ne la trouve pas tout seul,
+    // la page n'étant pas encore construite. On recale une fois les polices prêtes.
+    const { hash } = window.location
+    if (hash.length > 1) {
+      jumpTo(hash)
+      const startY = window.scrollY
+      document.fonts.ready.then(() => {
+        if (Math.abs(window.scrollY - startY) < 4) jumpTo(hash)
+      })
+    }
 
     return () => {
       document.removeEventListener('click', onClick)

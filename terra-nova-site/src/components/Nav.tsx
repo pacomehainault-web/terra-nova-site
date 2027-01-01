@@ -14,11 +14,15 @@ export function Nav() {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
     const mq = matchMedia('(min-width: 1024px)')
     const onWide = () => mq.matches && setOpen(false)
+    // tant que le menu est ouvert, le clavier et les lecteurs d'écran restent dedans
+    const behind = document.querySelectorAll<HTMLElement>('main, footer')
+    behind.forEach((el) => (el.inert = true))
     window.addEventListener('keydown', onKey)
     mq.addEventListener('change', onWide)
     return () => {
       window.removeEventListener('keydown', onKey)
       mq.removeEventListener('change', onWide)
+      behind.forEach((el) => (el.inert = false))
       lockScroll(false)
     }
   }, [open])
@@ -58,7 +62,7 @@ export function Nav() {
           <span ref={progress} className="absolute inset-0 origin-left scale-x-0 bg-lime" />
         </span>
 
-        <a href="#accueil" aria-label="Terra Nova — retour en haut de page" className="shrink-0">
+        <a href="#accueil" aria-label="Terra Nova — retour en haut de page" className="shrink-0 py-3">
           <img src={BRAND.logo} alt="Terra Nova" width={1536} height={239} className="h-[18px] w-auto sm:h-5" />
         </a>
 
@@ -124,7 +128,8 @@ export function Nav() {
       <div
         id="menu-mobile"
         inert={!open}
-        className={`fixed inset-0 flex flex-col bg-ink px-6 pb-8 pt-28 transition-[opacity,visibility] duration-300 lg:hidden ${
+        data-lenis-prevent
+        className={`fixed inset-0 flex flex-col overflow-y-auto overscroll-contain bg-ink px-6 pb-8 pt-28 transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
@@ -141,11 +146,11 @@ export function Nav() {
               style={{ transitionDelay: open ? `${80 + i * 50}ms` : '0ms' }}
             >
               {link.label}
-              <span className="readout text-white/35">0{i + 1}</span>
+              <span className="readout text-white/60">0{i + 1}</span>
             </a>
           ))}
         </nav>
-        <div className="relative mt-auto flex flex-col gap-3">
+        <div className="relative mt-auto flex flex-col gap-3 pt-8">
           <a href="#devis" onClick={() => setOpen(false)} className="btn btn-primary w-full">
             Obtenir un devis gratuit
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

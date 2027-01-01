@@ -76,6 +76,14 @@ export function scrollToTarget(target: string | number) {
   else el.scrollIntoView()
 }
 
+/** Va directement à une section, sans animation (arrivée par un lien /#section). */
+export function jumpTo(hash: string) {
+  const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+  if (!el) return
+  if (lenis) lenis.scrollTo(el, { immediate: true, force: true })
+  else el.scrollIntoView()
+}
+
 /** Bloque le défilement de la page (menu mobile, fenêtre modale). */
 export function lockScroll(locked: boolean) {
   if (locked) lenis?.stop()

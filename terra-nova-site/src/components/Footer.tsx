@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { ABOUT, BRAND, FOOTER, NAV, formatHours } from '../content'
-import { LegalModal, type LegalSection } from './LegalModal'
+import { ABOUT, BRAND, FOOTER, LEGAL_PAGES, NAV, formatHours, type LegalSection } from '../content'
+import { LegalModal } from './LegalModal'
 import { parisWeekday } from '../lib/today'
 
-const heading = 'text-xs font-semibold uppercase tracking-[0.16em] text-white/45'
-const link = 'text-white/70 transition-colors duration-200 hover:text-lime'
+const heading = 'text-xs font-semibold uppercase tracking-[0.16em] text-white/60'
+const link = 'inline-block py-1 text-white/70 transition-colors duration-200 hover:text-lime'
 
 export function Footer() {
   const [legal, setLegal] = useState<LegalSection | null>(null)
@@ -36,7 +36,7 @@ export function Footer() {
 
           <nav aria-label="Pied de page">
             <h2 className={heading}>Navigation</h2>
-            <ul className="mt-5 flex flex-col gap-3 text-[0.9375rem]">
+            <ul className="mt-4 flex flex-col gap-1.5 text-[0.9375rem]">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className={link}>
@@ -54,7 +54,7 @@ export function Footer() {
 
           <div>
             <h2 className={heading}>Contact</h2>
-            <ul className="mt-5 flex flex-col gap-3 text-[0.9375rem]">
+            <ul className="mt-4 flex flex-col gap-1.5 text-[0.9375rem]">
               <li>
                 <a href={BRAND.phoneHref} className={link}>
                   Numéro vert · <span className="tabular-nums">{BRAND.phoneLabel}</span>
@@ -92,19 +92,24 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-white/12 py-6 text-[0.8125rem] text-white/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-white/12 py-6 text-[0.8125rem] text-white/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Terra Nova. Tous droits réservés.</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <button type="button" onClick={() => setLegal('mentions')} className="transition-colors duration-200 hover:text-white">
-              Mentions légales
-            </button>
-            <button
-              type="button"
-              onClick={() => setLegal('confidentialite')}
-              className="transition-colors duration-200 hover:text-white"
-            >
-              Confidentialité & cookies
-            </button>
+          <div className="flex flex-wrap gap-x-6">
+            {LEGAL_PAGES.map((page) => (
+              <a
+                key={page.id}
+                href={page.href}
+                onClick={(e) => {
+                  // clic simple : fenêtre sur place ; nouvel onglet ou robot : vraie page
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+                  e.preventDefault()
+                  setLegal(page.id)
+                }}
+                className="py-1.5 transition-colors duration-200 hover:text-white"
+              >
+                {page.title}
+              </a>
+            ))}
           </div>
         </div>
 
